@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111110">
+<meta name="description" content="Your personal reading journey, one book spine at a time.">
+<title>spine. — My Bookshelf</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><i><b></b><b></b><b></b></i>spine.</div><div class="header-actions"><button class="account-button" id="accountButton" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20v-2c0-3 3.2-5 7-5s7 2 7 5v2"/></svg><span>Account</span></button><button class="top-video" data-action="video" aria-label="Make video"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg>Make video</button></div></header>
+<main>
+<div class="intro">
+<h1>My bookshelf</h1>
+<div class="statsline" aria-live="polite"><span><strong id="readCount">0</strong> books read</span><span class="dot"></span><span><strong id="totalCount">0</strong> in collection</span></div>
+<form class="home-search" id="homeSearch"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.4 15.4 5 5"/></svg><input id="homeQuery" type="text" required maxlength="150" aria-label="Search for a book title or ISBN" placeholder="Book title / বাংলা / ISBN"><button class="btn primary" type="submit">Find &amp; add</button></form>
+</div>
+<section class="section">
+<div class="toolbar"><div class="tabs" role="group" aria-label="Filter books"><button class="active" data-filter="all" aria-pressed="true">All books</button><button data-filter="read" aria-pressed="false">Read</button><button data-filter="unread" aria-pressed="false">To read</button></div><select class="sort" id="sort" aria-label="Sort bookshelf"><option value="size">Size ↓</option><option value="added">Recent</option><option value="title">Title</option><option value="author">Author</option></select><select class="sort language" id="language" aria-label="Filter by language"><option value="all">Language</option><option value="bn">বাংলা</option><option value="en">English</option></select></div>
+<div class="scene-toolbar"><button id="lightingToggle" class="scene-control" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18h6m-5 3h4M8 14a7 7 0 1 1 8 0l-1 3H9z"/></svg><span>Lights on</span></button><button id="libraryManage" class="scene-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v14H4zM4 10h16M8 15h8"/></svg>Library</button></div>
+<div class="shelf-stage"><div class="room-picture" aria-hidden="true"></div><div class="shelf" id="shelf" aria-label="Bookshelf"></div></div>
+<div class="shelfnote"><span id="shelfNote">Photographed book spines</span><button id="credits">Image credits</button></div><div class="storage-row"><span id="storageStatus" role="status">Loading library…</span><button id="syncRetry" hidden>Retry sync</button></div>
+</section>
+</main>
+<nav class="bottom" aria-label="Main navigation"><button class="navitem active" data-action="shelf"><svg viewBox="0 0 24 24"><path d="M4 3v18M9 3v18M14 4l5 16M2 21h20"/><path d="M4 3h5M4 7h5"/></svg>Shelf</button><button class="navitem add" data-action="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add book</button><button class="navitem" data-action="video"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg>Video</button></nav>
+</div>
+<dialog id="searchDialog" class="searchmodal"><div class="modalbody"><div class="modalhead"><h2>Find a real spine</h2><button class="close" data-close aria-label="Close">×</button></div>
+<form id="lookupForm" class="lookup-form"><input type="text" id="lookupQuery" maxlength="150" placeholder="Book name / বাংলা নাম / ISBN" aria-label="Book title or ISBN" required><button type="submit" class="btn primary" id="lookupButton">Find &amp; add</button></form>
+<p class="helper search-hint">বাংলা ও English titles supported · Search by ISBN for the exact edition.</p>
+<div id="lookupStatus" class="lookup-status" aria-live="polite">Search a title or ISBN in বাংলা or English. Verified editions can add automatically.</div>
+<div class="lookup-results" id="lookupResults"></div>
+<div class="lookup-fallback"><button class="btn secondary full" id="manualAdd">Upload / crop my own spine</button></div>
+</div></dialog><dialog id="addDialog"><div class="modalbody"><div class="modalhead"><h2>Upload a spine</h2><button class="close" data-close aria-label="Close">×</button></div>
+<form id="bookForm" class="formgrid"><div><label for="title">Book title</label><input type="text" id="title" maxlength="120" placeholder="e.g. The Alchemist" required></div><div><label for="author">Author</label><input type="text" id="author" maxlength="100" placeholder="e.g. Paulo Coelho" required></div>
+<div><label for="spineFile">Original book spine</label><label class="upload" id="uploadLabel"><img id="uploadImage" alt="Spine preview"><span class="uploadicon">＋</span><span id="uploadText">Upload spine photo<small>JPG, PNG or WebP · tall, narrow image</small></span><input type="file" id="spineFile" accept="image/jpeg,image/png,image/webp,image/avif" required></label><button type="button" class="searchlink" id="findSpine">Find a spine image online</button><div class="helper">Download an authentic spine image you have permission to use, then upload it here.</div></div>
+<div><label for="heightCm">Book height (cm)</label><input class="sizefield" type="number" id="heightCm" min="8" max="45" step="0.1" value="21" required><div class="helper">Use the real height of your edition; thickness comes from its spine photo.</div></div><div><label for="status">Reading status</label><select id="status" class="field"><option value="read">Read</option><option value="unread">To read</option></select></div>
+<div class="err" id="addError" aria-live="polite"></div><button class="btn primary full" type="submit">Add to bookshelf</button></form></div></dialog>
+<dialog id="detailDialog"><div class="modalbody"><div class="modalhead"><h2>Book details</h2><button class="close" data-close aria-label="Close">×</button></div><div class="details"><img id="detailImg" alt=""><div><h3 id="detailTitle"></h3><p id="detailAuthor"></p><p id="detailStatus"></p></div></div><div class="sizeedit"><div><label for="detailHeight">Book height (cm)</label><input class="sizefield" id="detailHeight" type="number" min="8" max="45" step="0.1"></div><button class="btn secondary" id="saveHeight">Save size</button></div><div class="modalactions"><button id="toggleRead" class="btn secondary"></button><button id="removeBook" class="btn danger">Remove</button></div><div class="helper" id="detailCredit" style="margin-top:12px"></div><div class="detail-source"><a id="detailSource" target="_blank" rel="noopener" hidden>Spine source</a><a id="detailDimSource" target="_blank" rel="noopener" hidden>Size source</a></div></div></dialog>
+<dialog id="videoDialog"><div class="modalbody"><div class="modalhead"><h2>Cinematic reel</h2><button class="close" data-close aria-label="Close">×</button></div><div class="videoBox"><canvas id="videoCanvas" width="1080" height="1920" aria-label="Vertical bookshelf video preview"></canvas></div><div class="video-caption">1080 × 1920 · Vertical full-screen</div><div class="videocontrol"><button class="btn secondary" id="playVideo">Pause</button><button class="btn secondary" id="replayVideo">Replay</button><select id="duration" class="sort" aria-label="Video duration"><option value="12">12 sec</option><option value="18" selected>18 sec</option><option value="24">24 sec</option><option value="30">30 sec</option></select></div><div class="progress"><b id="progress"></b></div><button class="btn primary full" id="exportVideo">Download full-screen video</button><p class="exportnote" id="videoNote">9:16 · Full HD · 30 fps · Silent</p></div></dialog>
+<dialog id="creditDialog"><div class="modalbody"><div class="modalhead"><h2>Image credits</h2><button class="close" data-close aria-label="Close">×</button></div><div class="credit"><p>Each demo spine is individually cropped and perspective-corrected from a real photograph, then positioned using its natural shape. Demo book heights are estimated, not verified measurements; enter your own edition's height for exact proportion.</p><p><a href="https://commons.wikimedia.org/wiki/File:Multiple_stacks_of_English_fiction_and_non-fiction_books_at_Thiruvananthapuram.jpeg" target="_blank" rel="noopener">Multiple stacks of English fiction and non-fiction books at Thiruvananthapuram</a> by Shagil Muzhappilangad, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Individual crops rotated and straightened; adapted photo crops retain that license.</p><p><a href="https://commons.wikimedia.org/wiki/File:Bookshelf_Roald_Dahl.jpg" target="_blank" rel="noopener">Bookshelf Roald Dahl</a> by solarisgirl, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Cropped and straightened; adapted photo crops retain that license.</p><p>Additional Bengali and English spine photos: <a href="https://commons.wikimedia.org/wiki/File:English_and_Bengali_books_in_bookshelf.jpg" target="_blank" rel="noopener">English and Bengali books in bookshelf</a> by Billjones94, <a href="https://commons.wikimedia.org/wiki/File:Bookshelf_bengali.jpg" target="_blank" rel="noopener">Bookshelf bengali</a> by Aashaa and <a href="https://commons.wikimedia.org/wiki/File:Stack_of_Books_in_Nilkhet_Market.jpg" target="_blank" rel="noopener">Stack of Books in Nilkhet Market</a> by S.M.M.Musabbir Uddin, all <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; individually cropped, rotated and perspective-corrected. </p><p>Uploaded books are stored privately in your account’s database. Search checks the spine index and openly licensed images on Wikimedia Commons and Openverse. Open Library supplies edition metadata when available. The exact spine and matching dimensions are not guaranteed for every edition. Wood grain: <a href="https://commons.wikimedia.org/wiki/File:Walnut_veneer_02_diff_8k_(JPG).jpg" target="_blank" rel="noopener">Poly Haven walnut veneer</a> (CC0).</p></div></div></dialog>
+<dialog id="libraryDialog"><div class="modalbody"><div class="modalhead"><h2>Manage library</h2><button class="close" data-close aria-label="Close">×</button></div><p class="helper" id="libraryInfo"></p><div class="library-actions"><button class="btn secondary full" id="restoreDemo">Restore demo books</button><button class="btn danger full" id="removeDemo">Remove demo books</button></div><p class="helper">Demo books can be removed without deleting books you added yourself.</p></div></dialog>
+<dialog id="accountDialog"><div class="modalbody">
+  <div class="modalhead"><h2>Your account</h2><button class="close" data-close aria-label="Close">×</button></div>
+  <div id="accountSummary" class="account-summary" aria-live="polite"></div>
+  <div id="accountGuest">
+    <form id="registerForm" class="formgrid">
+      <p class="helper">Create a personal account to keep this library and open it on another device. No email or password required.</p>
+      <div><label for="accountName">Display name</label><input type="text" id="accountName" maxlength="70" placeholder="Your name" autocomplete="name" required></div>
+      <button type="submit" class="btn primary full">Create my account</button>
+    </form>
+    <div class="account-divider"></div>
+    <form id="loginForm" class="formgrid">
+      <h3>Already have an account?</h3><div><label for="loginKey">Recovery key</label><input type="password" id="loginKey" placeholder="spine_…" autocomplete="off" spellcheck="false" maxlength="70" required></div>
+      <button type="submit" class="btn secondary full">Sign in with key</button>
+      <p class="helper">Signing in switches to your saved account. Save your current guest library as an account first if you want to keep it.</p>
+    </form>
+  </div>
+  <div id="accountRegistered" hidden>
+    <p class="helper">Your library is stored privately and synced when you use this account on another device.</p>
+    <div class="account-actions"><button type="button" class="btn secondary full" id="rotateKey">Generate a new recovery key</button><button type="button" class="btn secondary full" id="logoutButton">Sign out</button><button type="button" class="btn danger full" id="deleteAccount">Delete account &amp; library</button></div>
+  </div>
+  <div id="accountRecovery" class="account-recovery" hidden><h3>Save your recovery key</h3><p>This is your only sign-in credential. Keep it in a password manager. We cannot recover a lost key.</p><textarea id="recoveryValue" readonly rows="3" aria-label="New recovery key"></textarea><button type="button" id="copyRecovery" class="btn primary full">Copy recovery key</button><button type="button" id="dismissRecovery" class="btn secondary full">I've stored my key</button></div>
+  <p class="err" id="accountError" aria-live="polite"></p>
+</div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="cropDialog" class="searchmodal"><div class="modalbody"><div class="modalhead"><h2>Import original spine</h2><button class="close" data-close aria-label="Close">×</button></div>
+<form id="cropForm" class="formgrid">
+<div><label for="cropTitle">Book title / বইয়ের নাম</label><input id="cropTitle" required maxlength="150"></div>
+<div><label for="cropAuthor">Author / লেখক</label><input id="cropAuthor" required maxlength="150"></div>
+<div><label for="cropURL">Direct image URL</label><div class="lookup-form"><input id="cropURL" type="url" placeholder="https://…"><button type="button" id="cropLoad" class="btn secondary">Load</button></div></div>
+<div><label for="cropFile">Or choose photo / ছবি আপলোড</label><input id="cropFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></div>
+<div id="cropMessage" class="lookup-status" aria-live="polite"></div>
+<div id="cropWorkspace" hidden><div class="crop-images"><div><label>Photo & crop area</label><canvas id="cropOriginal"></canvas></div><div><label>Spine</label><canvas id="cropPreview"></canvas></div></div>
+<button type="button" class="btn secondary full" id="cropRotate">Rotate image 90°</button>
+<div class="crop-sliders"><label>Left <input id="cropX" type="range" min="0" max="99" step=".5" value="0"></label><label>Top <input id="cropY" type="range" min="0" max="99" step=".5" value="0"></label><label>Width <input id="cropW" type="range" min="1" max="100" step=".5" value="100"></label><label>Height <input id="cropH" type="range" min="1" max="100" step=".5" value="100"></label></div><div id="cropRatio" class="helper"></div>
+<label class="crop-check"><input type="checkbox" id="cropConfirm"> This is the actual spine of my edition; I have permission to use the image.</label></div>
+<div><label for="cropSource">Source page (optional)</label><input type="url" id="cropSource" placeholder="https://…"></div>
+<div><label for="cropHeight">Book height (cm)</label><input id="cropHeight" class="sizefield" type="number" min="8" max="45" step=".1" value="21" required><div class="helper">Enter your edition’s actual height (21 cm is only a starting estimate); thickness follows the crop.</div></div>
+<button class="btn primary full" type="submit" id="cropSubmit" disabled>Add real spine to shelf</button></form></div></dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
